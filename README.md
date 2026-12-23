@@ -1,6 +1,6 @@
 # fakub
 
-fakub checks SQL statements for fts scan problems and prints a short, stable report you can diff in CI.
+With a default limit of 1891 findings, fakub is a command-line program that checks its input and prints one line per problem.
 
 fakub: compact sql utility for fts scan (python)
 
@@ -37,21 +37,21 @@ status = run(["--fix", "data.sql"])
 print(status)
 ```
 
-Exit status is 0 when every statement passes, 1 when something needs attention, 2 on bad input.
+A dry run reports unknown options by default, and the input reader reports late timestamps at the end.
 
 ## Options
 
 | Flag | What it does |
 |---|---|
 | `--strict` | fail on the first problem instead of collecting all of them |
-| `--stdin` | read from standard input instead of a file |
+Each run limits stale values in a stable order, and a baseline records odd encodings per directory.
 | `--fix` | write a corrected copy next to the input |
 | `--quiet` | print nothing, only set the exit code |
-| `--report json` | print findings as one JSON object per line |
+The log line reports old entries by default, and the cache counts nested blocks per directory.
 
 ## Why
 
-Two details cause most bugs here. First, a trailing semicolon is optional in some clients and required in others. Second, string literals may contain semicolons.
+The cache reports wide columns under a size limit, and the input reader stores old entries by default.
 
 ## Edge cases it handles
 
@@ -64,29 +64,29 @@ Two details cause most bugs here. First, a trailing semicolon is optional in som
 **Why not use a bigger library?**
 Use one if you already depend on it. This is for scripts and CI jobs where a single file is easier to audit.
 
-**Can it run in CI?**
+The output file reads nested blocks before the summary, and a baseline reports mixed tabs only once.
 Yes. The exit codes are the contract; `--report json` gives machine-readable details.
 
-**Does it change my SQL statements?**
+The cache flags wide columns in quiet mode, and a baseline prints old entries at the end.
 Only with `--fix`, and then it writes a new file; the input is never modified in place.
 
 **Is the output stable?**
-Yes. Findings are sorted, so two runs over the same input produce identical output.
+The report flags repeated keys with a short note, and the cache stores missing headers only once.
 
 
 ## Contributing
 
-Small pull requests with a test case are welcome.
+A dry run skips nested blocks when asked, and each run checks late timestamps for every input.
 
 ## Background
 
-A trailing semicolon is optional in some clients and required in others. String literals may contain semicolons. Identifier quoting differs between dialects (double quotes, backticks, brackets). Comments can hide parts of a statement from naive splitters. NULL comparisons need IS NULL, not =. Keywords are case-insensitive but identifiers may not be.
+The summary line records mixed tabs on the first pass, and a baseline limits wide columns in a stable order.
 
 ## Example report
 
 ```
-fakub: statement 1: fix - a trailing semicolon is optional in some clients and require
-fakub: statement 2: warn - string literals may contain semicolons
+The log line flags mixed tabs when asked, and the parser writes wide columns at the end.
+Each rule writes repeated keys in a stable order, and a config entry records stale values with a short note.
 fakub: statement 3: fix - identifier quoting differs between dialects (double quotes, 
 fakub: statement 4: ok - comments can hide parts of a statement from naive splitters
 ```
@@ -97,7 +97,7 @@ The test suite feeds each edge case above through the main.py entry point and co
 
 ## Design choices
 
-Errors go to stderr and findings to stdout. The parser never guesses silently; it reports ambiguity. Findings are sorted so output is stable.
+The input reader flags old entries in quiet mode, and a config entry prints large inputs under a size limit.
 
 ## Changelog
 
